@@ -11,6 +11,9 @@ import { gsap, isFinePointer, prefersReducedMotion } from '../lib/motion'
  * öffnet sich nach dem Intro aus der Mitte, ein Lichtstreif zieht darüber,
  * dann fährt die Kamera ganz langsam weiter. Darüber das goldene Logo.
  */
+/** Handy/Hochformat: Foto weniger stark heranzoomen, damit mehr vom Bild zu sehen ist. */
+const isNarrow = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px), (orientation: portrait)').matches
+
 export function Hero({ start }: { start: boolean }) {
   const root = useRef<HTMLElement>(null)
 
@@ -19,7 +22,7 @@ export function Hero({ start }: { start: boolean }) {
     if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.set('.hero__photo', { clipPath: 'inset(50% 0% 50% 0%)' })
-      gsap.set('.hero__photo-zoom', { scale: 1.35 })
+      gsap.set('.hero__photo-zoom', { scale: isNarrow() ? 1.18 : 1.35 })
       gsap.set('.hero__spot', { autoAlpha: 0, scale: 0.7 })
       gsap.set('.hero__mono', { autoAlpha: 0, scale: 0.86, y: 30, filter: 'blur(14px)' })
       gsap.set('.hero__word', { clipPath: 'inset(0% 50% 0% 50%)', letterSpacing: '0.32em' })
@@ -35,10 +38,11 @@ export function Hero({ start }: { start: boolean }) {
   // Auftritt, sobald sich der Intro-Vorhang öffnet
   useEffect(() => {
     if (!start || prefersReducedMotion()) return
+    const narrow = isNarrow()
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
       tl.to('.hero__photo', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
-        .to('.hero__photo-zoom', { scale: 1.08, duration: 3.4, ease: 'power3.out' }, 0)
+        .to('.hero__photo-zoom', { scale: narrow ? 1 : 1.08, duration: 3.4, ease: 'power3.out' }, 0)
         .to('.hero__flash', { xPercent: 130, duration: 1.8, ease: 'power2.inOut' }, 1.1)
         .to('.hero__spot', { autoAlpha: 1, scale: 1, duration: 2.4, ease: 'power2.out' }, 0.9)
         .to('.hero__mono', { autoAlpha: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 2, clearProps: 'filter' }, 1.1)
@@ -49,7 +53,7 @@ export function Hero({ start }: { start: boolean }) {
         .to('.hero__rule', { scaleX: 1, duration: 1.6, ease: 'expo.inOut' }, 2.3)
         .to('.hero__fade', { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.1 }, 2.5)
         // Danach: endlose, kaum merkliche Kamerafahrt
-        .to('.hero__photo-zoom', { scale: 1.2, xPercent: -2.5, yPercent: -2, duration: 14, ease: 'sine.inOut', repeat: -1, yoyo: true }, 3.4)
+        .to('.hero__photo-zoom', { scale: narrow ? 1.06 : 1.2, xPercent: narrow ? -1 : -2.5, yPercent: narrow ? -1 : -2, duration: 14, ease: 'sine.inOut', repeat: -1, yoyo: true }, 3.4)
 
       // Scroll: Foto bleibt etwas zurück und wird dunkler, Logo steigt weg
       const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
