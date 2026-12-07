@@ -30,7 +30,7 @@ export function Picture({ name, alt, sizes, className, imgClassName, priority, f
   }, []);
 
   return (
-    <div className={`pic ${loaded ? "is-loaded" : ""} ${className ?? ""}`}>
+    <div className={`pic ${loaded ? "is-loaded" : ""} ${className ?? ""}`} style={{ aspectRatio: `${img.width} / ${img.height}` }}>
       <img className="pic__lqip" src={img.lqip} alt="" aria-hidden="true" />
       <picture>
         <source type="image/avif" srcSet={set("avif")} sizes={sizes} />

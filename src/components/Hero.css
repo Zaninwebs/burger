@@ -49,65 +49,18 @@ html.intro-done .intro {
 }
 
 /* ------------------------------------------------------------------- hero */
+/* Text and video side by side (stacked on phones). The video is shown whole,
+   in its own 9:16 frame, with square edges and no text on top of it. */
 .hero {
   position: relative;
   background: var(--ink);
+  padding-top: calc(var(--header-h) + clamp(24px, 4vh, 48px));
+  padding-bottom: clamp(72px, 10vh, 112px);
 }
-.hero__pin {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 560px;
-  overflow: hidden;
-}
-
-.hero__media {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px);
-  will-change: clip-path;
-}
-.hero__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 45%;
-  transform-origin: 50% 60%;
-}
-.hero__tint {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(20, 17, 14, 0.55) 0%,
-    rgba(20, 17, 14, 0.2) 14%,
-    rgba(20, 17, 14, 0.72) 32%,
-    rgba(20, 17, 14, 0.9) 60%,
-    rgba(20, 17, 14, 0.96) 100%
-  );
-}
-.hero__shade {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 55%, rgba(20, 17, 14, 0.35), rgba(20, 17, 14, 0.78));
-  opacity: 0;
-}
-
-.hero__arch-line {
-  display: none;
-}
-
-.hero__content {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-bottom: clamp(88px, 13vh, 140px);
+.hero__inner {
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+  align-items: center;
 }
 .hero__kicker {
   margin-bottom: 18px;
@@ -129,7 +82,7 @@ html.intro-done .intro {
 }
 .hero__text {
   margin-top: 18px;
-  max-width: 34ch;
+  max-width: 36ch;
   color: var(--on-dark-dim);
 }
 .hero__ctas {
@@ -138,49 +91,60 @@ html.intro-done .intro {
   gap: 12px;
   margin-top: 28px;
 }
+.hero__status {
+  margin-top: 22px;
+}
 
-.hero__caption {
+/* video */
+.hero__media {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc(78svh * 9 / 16));
+  margin: 0;
+}
+.hero__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--ink-2);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
+}
+.hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 60%;
+}
+/* thin gold frame, offset behind the video */
+.hero__outline {
   position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: none;
-  place-content: center;
-  justify-items: center;
-  gap: 22px;
-  text-align: center;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid var(--gold);
+  opacity: 0.55;
   pointer-events: none;
 }
+.hero__caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 30px;
+}
+.hero__caption > span {
+  display: grid;
+  gap: 6px;
+}
 .hero__caption-text {
-  font-size: var(--fs-h1);
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  line-height: 1.1;
   color: var(--on-dark);
 }
 .hero__caption-text em {
   color: var(--gold-light);
 }
-
-.hero__foot {
-  position: absolute;
-  z-index: 4;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: 54px;
-}
-.hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  translate: -50% 0;
-  padding: 6px;
-  color: var(--on-dark);
-}
-.hero__status {
-  margin-top: 22px;
-}
 .hero__play {
+  flex: none;
   color: var(--on-dark-dim);
   padding: 12px 0;
   transition: color 0.3s;
@@ -189,61 +153,41 @@ html.intro-done .intro {
   color: var(--on-dark);
 }
 
-/* mobile: full-bleed video, content bottom-aligned */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  padding: 6px;
+  color: var(--on-dark);
+}
+
 @media (max-width: 899px) {
-  .hero__foot {
-    justify-content: flex-end;
-  }
   .hero__ctas .btn {
     flex: 1 1 auto;
   }
+  .hero__scroll {
+    display: none;
+  }
 }
 
-/* desktop: editorial split with the video inside an arch */
 @media (min-width: 900px) {
-  .hero__tint {
-    background: linear-gradient(180deg, rgba(20, 17, 14, 0.15), rgba(20, 17, 14, 0.35));
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
   }
-  .hero__arch-line {
-    display: block;
-    position: absolute;
-    z-index: 1;
-    border: 1px solid var(--gold);
-    border-bottom: 0;
-    border-radius: 9999px 9999px 0 0;
-    opacity: 0.5;
-    /* mirrors archClip(): 7vw right, 13vh top, width min(36vw, 62vh) */
-    right: calc(7vw - 18px);
-    top: calc(13vh - 18px);
-    width: calc(min(36vw, 62vh) + 36px);
-    height: calc(100vh - 13vh - 6vh + 36px);
-    pointer-events: none;
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .hero__content {
-    justify-content: center;
-    padding-bottom: 0;
-    padding-top: var(--header-h);
-  }
-  .hero__content > * {
-    max-width: 52vw;
+  .hero__media {
+    width: calc(min(74svh, 860px) * 9 / 16);
+    margin-right: 14px;
   }
   .hero__title {
-    font-size: clamp(7rem, 14.5vw, 15rem);
+    font-size: clamp(6.4rem, 11.5vw, 13rem);
   }
   .hero__text {
     font-size: 1.06rem;
-  }
-  .hero__caption {
-    display: grid;
-  }
-  .hero__foot {
-    bottom: 32px;
-  }
-}
-
-/* the "Direkt aus unserer Küche" caption only exists as a scroll scene */
-@media (prefers-reduced-motion: reduce) {
-  .hero__caption {
-    display: none;
   }
 }

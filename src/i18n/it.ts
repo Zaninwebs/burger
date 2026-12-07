@@ -347,4 +347,21 @@ export const it: Record<string, string> = {
     "Il pagamento online non è raggiungibile al momento. Scegli il pagamento in contanti al ritiro.",
   "Die Anfrage konnte nicht gelesen werden.": "Non è stato possibile leggere la richiesta.",
   "Bestellung nicht gefunden.": "Ordine non trovato.",
+
+  // ----------------------------------------------------------------- directions
+  "So kommen Sie": "Come",
+  "zu uns.": "raggiungerci.",
+  "Mitten in Wiesdorf, in den Luminaden am Wiesdorfer Platz. Wählen Sie, wie Sie kommen — die Route startet direkt bei Ihnen.": "Nel cuore di Wiesdorf, nelle Luminaden in Wiesdorfer Platz. Scegli come vuoi arrivare — il percorso parte da dove ti trovi.",
+  "Mit dem Auto": "In auto",
+  "Route mit dem Auto planen": "Percorso in auto",
+  "Mit Bus & Bahn": "Con bus e treno",
+  "Verbindung mit Bus und Bahn suchen": "Cerca un collegamento con bus e treno",
+  "Zu Fuß": "A piedi",
+  "Fußweg anzeigen": "Mostra il percorso a piedi",
+  "Mit dem Fahrrad": "In bicicletta",
+  "Route mit dem Fahrrad planen": "Percorso in bicicletta",
+  "Sie": "Tu",
+  "in den Luminaden": "nelle Luminaden",
+  "Adresse kopieren": "Copia l’indirizzo",
+  "Adresse kopiert ✓": "Indirizzo copiato ✓",
 };

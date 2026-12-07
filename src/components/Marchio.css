@@ -96,9 +96,6 @@
   justify-self: center;
   width: min(86vw, 520px);
 }
-.marchio__photo {
-  aspect-ratio: 4 / 5;
-}
 .marchio__caption {
   margin-top: 16px;
   color: var(--on-dark-faint);

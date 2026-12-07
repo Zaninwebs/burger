@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { ImageName } from "../data/images.gen";
+import { images, type ImageName } from "../data/images.gen";
 import { useI18n } from "../i18n";
 import { gsap, ScrollTrigger } from "../lib/motion";
 import { Button, Lines, Picture, useGsap } from "./ui";
@@ -86,17 +86,6 @@ export default function Kitchen() {
       });
 
       q(".plate").forEach((plate) => {
-        const img = plate.querySelector("img:not(.pic__lqip)");
-        gsap.fromTo(
-          img,
-          { scale: 1.28, xPercent: 6 },
-          {
-            scale: 1.02,
-            xPercent: -6,
-            ease: "none",
-            scrollTrigger: { trigger: plate, containerAnimation: travel, start: "left right", end: "right left", scrub: true },
-          },
-        );
         gsap.fromTo(
           plate.querySelector(".plate__frame"),
           { clipPath: "inset(12% 0% 12% 0%)" },
@@ -139,11 +128,6 @@ export default function Kitchen() {
             scrollTrigger: { trigger: plate, start: "top 92%", end: "top 40%", scrub: 0.5 },
           },
         );
-        gsap.fromTo(
-          plate.querySelector("img:not(.pic__lqip)"),
-          { scale: 1.25 },
-          { scale: 1, ease: "none", scrollTrigger: { trigger: plate, start: "top bottom", end: "bottom top", scrub: true } },
-        );
       });
     });
 
@@ -185,7 +169,12 @@ export default function Kitchen() {
           </header>
 
           {PLATES.map((p) => (
-            <figure key={p.image} className={`plate plate--${p.shape}`} data-cursor="View">
+            <figure
+              key={p.image}
+              className={`plate plate--${p.shape}`}
+              data-cursor="View"
+              style={{ "--ar": images[p.image].width / images[p.image].height } as React.CSSProperties}
+            >
               <Picture
                 name={p.image}
                 className="plate__frame"

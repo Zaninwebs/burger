@@ -34,11 +34,6 @@ export default function Events() {
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         },
       );
-      gsap.to(el, {
-        yPercent: [-6, -16, -10, -22][i % 4],
-        ease: "none",
-        scrollTrigger: { trigger: q(".events__collage")[0], start: "top bottom", end: "bottom top", scrub: true },
-      });
     });
   });
 

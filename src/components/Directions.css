@@ -1,0 +1,228 @@
+.directions {
+  position: relative;
+  padding-block: var(--section);
+  background: var(--ink);
+  overflow: hidden;
+}
+.directions__grid {
+  display: grid;
+  gap: clamp(36px, 5vw, 64px);
+}
+.directions__title {
+  margin-top: 24px;
+}
+.directions__title em {
+  color: var(--gold-light);
+}
+.directions__lead {
+  margin-top: 22px;
+  max-width: 44ch;
+  color: var(--on-dark-dim);
+}
+
+/* illustrated route */
+.route {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--line-dark);
+  background:
+    radial-gradient(circle at 73% 30%, rgba(184, 145, 79, 0.16), transparent 45%),
+    var(--ink-2);
+}
+.route__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.route__streets path {
+  fill: none;
+  stroke: rgba(243, 237, 227, 0.08);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.route__square {
+  fill: rgba(184, 145, 79, 0.08);
+  stroke: rgba(184, 145, 79, 0.35);
+  stroke-width: 1;
+}
+.route__path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.route__start circle {
+  fill: var(--on-dark);
+}
+.route__start .route__ripple {
+  fill: none;
+  stroke: var(--on-dark);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: route-ripple 2.4s ease-out infinite;
+}
+@keyframes route-ripple {
+  from {
+    opacity: 0.7;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.route__walker circle {
+  fill: var(--gold-light);
+  filter: drop-shadow(0 0 6px rgba(220, 194, 139, 0.9));
+}
+.route__you {
+  position: absolute;
+  left: calc(10% + 22px);
+  top: 87%;
+  color: var(--on-dark);
+}
+.route__dest {
+  position: absolute;
+  left: 73.3%;
+  top: 30.5%;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  translate: -50% -100%;
+}
+.route__pin {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(184, 145, 79, 0.12), 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+  rotate: 45deg;
+}
+.route__lily {
+  width: 26px;
+  rotate: -45deg;
+}
+.route__label {
+  position: absolute;
+  left: calc(100% + 14px);
+  bottom: 6px;
+  display: grid;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  color: var(--on-dark-dim);
+}
+.route__label strong {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--on-dark);
+}
+
+/* ways of travelling */
+.directions__ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.way a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 16px;
+  border: 1px solid var(--line-dark);
+  background: var(--ink-2);
+  transition: border-color 0.35s, background-color 0.35s;
+}
+.way a:hover,
+.way a:focus-visible {
+  border-color: var(--gold);
+  background: rgba(184, 145, 79, 0.08);
+}
+.way__icon {
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+.way__icon svg {
+  width: 24px;
+  height: 24px;
+}
+.way__label {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.way__arrow {
+  color: var(--gold-light);
+  transition: translate 0.35s var(--ease-out);
+}
+.way a:hover .way__arrow {
+  translate: 3px -3px;
+}
+.directions__address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-dark);
+  line-height: 1.55;
+}
+.directions__address strong {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+.directions__copy {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: border-color 0.3s, color 0.3s;
+}
+.directions__copy:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+@media (max-width: 520px) {
+  .directions__ways {
+    grid-template-columns: 1fr;
+  }
+  .route__label {
+    left: auto;
+    right: 0;
+    bottom: calc(100% + 10px);
+    text-align: right;
+  }
+}
+@media (min-width: 1000px) {
+  .directions__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "head route"
+      "side route";
+    align-items: start;
+  }
+  .directions__head {
+    grid-area: head;
+  }
+  .route {
+    grid-area: route;
+    align-self: center;
+  }
+  .directions__side {
+    grid-area: side;
+  }
+}

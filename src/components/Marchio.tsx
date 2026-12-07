@@ -42,16 +42,6 @@ export default function Marchio() {
         scrollTrigger: { trigger: q(".marchio__photo")[0], start: "top 85%", once: true },
       },
     );
-    gsap.fromTo(
-      q(".marchio__photo img:not(.pic__lqip)"),
-      { scale: 1.25, yPercent: -6 },
-      {
-        scale: 1.05,
-        yPercent: 6,
-        ease: "none",
-        scrollTrigger: { trigger: q(".marchio__photo")[0], start: "top bottom", end: "bottom top", scrub: true },
-      },
-    );
 
     // pointer tilt on the emblem (desktop)
     const stage = q(".marchio__lily-wrap")[0];

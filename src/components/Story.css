@@ -33,26 +33,15 @@
   max-width: 46ch;
 }
 
+/* both photos whole and side by side; the second sits lower for rhythm */
 .story__media {
-  position: relative;
-  min-height: clamp(420px, 110vw, 620px);
-}
-.story__img {
-  position: absolute;
-}
-.story__img--a {
-  top: 0;
-  right: 0;
-  width: 78%;
-  aspect-ratio: 4 / 5;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(12px, 2vw, 24px);
+  align-items: start;
 }
 .story__img--b {
-  left: 0;
-  bottom: 0;
-  width: 46%;
-  aspect-ratio: 3 / 4;
-  box-shadow: 0 40px 80px -30px rgba(20, 17, 14, 0.45);
-  outline: 10px solid var(--ink);
+  margin-top: 28%;
 }
 
 .story__facts {
@@ -86,9 +75,7 @@
     grid-template-columns: 1fr 1fr;
     align-items: center;
   }
-  .story__media {
-    min-height: min(56vw, 760px);
-  }
+
   .story__facts {
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(24px, 4vw, 64px);

@@ -45,13 +45,6 @@
 }
 .plate__frame {
   width: 100%;
-  aspect-ratio: 4 / 5;
-}
-.plate--wide .plate__frame {
-  aspect-ratio: 16 / 11;
-}
-.plate--square .plate__frame {
-  aspect-ratio: 1;
 }
 .plate__caption {
   display: grid;
@@ -105,17 +98,10 @@
     width: min(38vw, 560px);
     flex: none;
   }
+  /* every plate the same height; its width follows the photo (--ar = width / height) */
   .plate {
     flex: none;
-  }
-  .plate--tall {
-    width: min(28vw, 58vh);
-  }
-  .plate--wide {
-    width: min(50vw, 108vh);
-  }
-  .plate--square {
-    width: min(34vw, 62vh);
+    width: calc(min(58vh, 660px) * var(--ar));
   }
   .plate:nth-of-type(even) {
     align-self: flex-end;
@@ -125,17 +111,9 @@
     align-self: flex-start;
     margin-top: 4vh;
   }
-  .plate__frame,
-  .plate--wide .plate__frame,
-  .plate--square .plate__frame {
-    aspect-ratio: auto;
-    height: min(62vh, 700px);
-  }
-  .plate--wide .plate__frame {
-    height: min(52vh, 600px);
-  }
-  .plate--square .plate__frame {
-    height: min(54vh, 620px);
+  /* same height for every plate; the width follows each photo */
+  .plate__frame {
+    width: 100%;
   }
   .kitchen__end {
     width: min(40vw, 560px);

@@ -1,53 +1,42 @@
 .atmo {
   position: relative;
-}
-.atmo__pin {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 560px;
+  padding-block: var(--section);
   overflow: hidden;
+  background: var(--ink);
+}
+/* large outlined words that drift behind the section — never over the photo */
+.atmo__word {
+  margin: 0 0 clamp(32px, 5vw, 64px) var(--gutter);
+  font-size: clamp(3.4rem, 10vw, 10rem);
+  line-height: 0.9;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(220, 194, 139, 0.35);
+  pointer-events: none;
+}
+.atmo__word em {
+  -webkit-text-stroke-color: rgba(220, 194, 139, 0.6);
+}
+.atmo__grid {
   display: grid;
-  place-items: center;
+  gap: clamp(36px, 5vw, 80px);
+  align-items: center;
 }
 .atmo__frame {
+  position: relative;
+  isolation: isolate;
+  margin-right: 12px;
+}
+.atmo__frame::after {
+  /* square gold frame offset behind the photo */
+  content: "";
   position: absolute;
-  inset: 0;
-  clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0px);
-  will-change: clip-path;
-}
-.atmo__frame .pic {
-  position: absolute;
-  inset: 0;
-}
-.atmo__veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(20, 17, 14, 0.25), rgba(20, 17, 14, 0.82));
-  opacity: 0;
-}
-.atmo__word {
-  position: absolute;
-  z-index: 2;
-  font-size: clamp(3.6rem, 11vw, 11rem);
-  color: var(--on-dark);
-  pointer-events: none;
-  white-space: nowrap;
-}
-.atmo__word--l {
-  top: 12%;
-  left: var(--gutter);
-}
-.atmo__word--r {
-  bottom: 12%;
-  right: var(--gutter);
-  color: var(--gold-light);
+  inset: 12px -12px -12px 12px;
+  border: 1px solid var(--gold);
+  opacity: 0.45;
+  z-index: -1;
 }
 .atmo__copy {
-  position: relative;
-  z-index: 3;
-  align-self: end;
-  padding-bottom: clamp(48px, 10vh, 110px);
   display: grid;
   gap: 22px;
 }
@@ -59,11 +48,12 @@
   color: var(--on-dark-dim);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .atmo__veil {
-    opacity: 1;
+@media (min-width: 900px) {
+  .atmo__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .atmo__word {
-    display: none;
+  .atmo__frame {
+    max-width: min(100%, calc(80vh * 0.79));
+    margin-right: 16px;
   }
 }

@@ -10,18 +10,6 @@ import { site } from "../lib/paths";
 
 const INTRO_SEEN = "cd-intro-seen";
 
-/** Desktop arch geometry (px) for the video window, from the viewport size. */
-function archClip(vw: number, vh: number): string {
-  const w = Math.min(vw * 0.36, vh * 0.62);
-  const right = vw * 0.07;
-  const left = vw - right - w;
-  const top = vh * 0.13;
-  const bottom = vh * 0.06;
-  const r = w / 2;
-  return `inset(${top}px ${right}px ${bottom}px ${left}px round ${r}px ${r}px 0px 0px)`;
-}
-const FULL = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
-
 export default function Hero() {
   const { t } = useI18n();
   const root = useRef<HTMLElement>(null);
@@ -30,8 +18,6 @@ export default function Hero() {
   const [paused, setPaused] = useState(false);
 
   useGsap(root, ({ reduced, q }) => {
-    const desktop = window.matchMedia("(min-width: 900px)").matches;
-    const media = q(".hero__media")[0];
     const intro = q(".intro")[0];
     const header = document.querySelector(".header__bar");
     const seen = sessionStorage.getItem(INTRO_SEEN) === "1";
@@ -48,7 +34,6 @@ export default function Hero() {
     };
 
     if (reduced) {
-      gsap.set(media, { clipPath: desktop ? archClip(innerWidth, innerHeight) : FULL });
       gsap.set(intro, { display: "none" });
       finish();
       return;
@@ -79,47 +64,17 @@ export default function Hero() {
     skipEvents.forEach((ev) => window.addEventListener(ev, skip, { once: true, passive: true }));
     tl.eventCallback("onComplete", () => skipEvents.forEach((ev) => window.removeEventListener(ev, skip)));
 
+    // the video window opens upwards as a clean rectangle and settles at its full frame
     tl.to(intro, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.95, ease: "expo.inOut" })
       .addLabel("revealed")
-      .fromTo(
-        media,
-        { clipPath: desktop ? archClip(innerWidth, innerHeight).replace(/^inset\(\S+/, `inset(${innerHeight}px`) : "inset(100% 0px 0px 0px round 0px 0px 0px 0px)" },
-        { clipPath: desktop ? archClip(innerWidth, innerHeight) : FULL, duration: 1.4 },
-        "-=0.55",
-      )
-      .from(q(".hero__video"), { scale: 1.35, duration: 2 }, "<")
-      .from(q(".hero__title .line-mask > span"), { yPercent: 110, duration: 1.2, stagger: 0.08 }, "<0.1")
+      .fromTo(q(".hero__frame"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, clearProps: "clipPath" }, "-=0.55")
+      .from(q(".hero__video"), { scale: 1.18, duration: 2, clearProps: "transform" }, "<")
+      .from(q(".hero__outline"), { opacity: 0, scale: 0.96, duration: 1.4 }, "<0.3")
+      .from(q(".hero__title .line-mask > span"), { yPercent: 110, duration: 1.2, stagger: 0.08 }, "<-0.2")
       .from(q(".hero__reveal"), { opacity: 0, y: 24, duration: 1, stagger: 0.07 }, "<0.3")
-      .from(q(".hero__arch-line"), { opacity: 0, duration: 1.2 }, "<")
       .from(header, { opacity: 0, y: -16, duration: 0.9, clearProps: "opacity,transform" }, "<0.1")
       // hand scrolling back as soon as the hero is on screen
       .add(finish, "revealed");
-
-    // ---------------------------------------------------------- scroll
-    if (desktop) {
-      const st = gsap.timeline({
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: "+=110%",
-          scrub: 0.8,
-          pin: q(".hero__pin")[0],
-          invalidateOnRefresh: true,
-        },
-      });
-      st.fromTo(media, { clipPath: () => archClip(innerWidth, innerHeight) }, { clipPath: FULL, ease: "power2.inOut", immediateRender: false }, 0)
-        .to(q(".hero__content"), { yPercent: -18, opacity: 0, ease: "power1.in", duration: 0.55 }, 0)
-        .to(q(".hero__arch-line"), { opacity: 0, scale: 1.08, duration: 0.4 }, 0)
-        .to(q(".hero__shade"), { opacity: 1, duration: 0.6 }, 0.25)
-        .from(q(".hero__caption .line-mask > span"), { yPercent: 110, stagger: 0.08, duration: 0.45 }, 0.5)
-        .from(q(".hero__caption .label"), { opacity: 0, duration: 0.3 }, 0.6);
-    } else {
-      gsap.to(q(".hero__video"), {
-        yPercent: 12,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-      });
-    }
   });
 
   // Pause the video off-screen (battery) and honour the pause button.
@@ -176,29 +131,8 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero__pin">
-        <div className="hero__media grain">
-          <video
-            ref={video}
-            className="hero__video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster={site("media/video/hero-poster.webp")}
-            aria-hidden="true"
-          >
-            <source src={site("media/video/hero.webm")} type="video/webm" />
-            <source src={site("media/video/hero.mp4")} type="video/mp4" />
-          </video>
-          <div className="hero__tint" />
-          <div className="hero__shade" />
-        </div>
-
-        <div className="hero__arch-line" aria-hidden="true" />
-
-        <div className="hero__content container">
+      <div className="hero__inner container">
+        <div className="hero__content">
           <p className="label label--gold hero__reveal hero__kicker">
             Ristorante · Café — {business.city}-{business.district}
           </p>
@@ -220,30 +154,53 @@ export default function Hero() {
           <OpenBadge className="hero__reveal hero__status" />
         </div>
 
-        <div className="hero__caption" aria-hidden={!introDone}>
-          <p className="label label--gold">La Cucina</p>
-          <p className="hero__caption-text display">
-            <Lines lines={[t("Direkt aus"), <em key="k">{t("unserer Küche.")}</em>]} />
-          </p>
-        </div>
-
-        <div className="hero__foot hero__reveal">
-          <a
-            className="hero__scroll"
-            href="#restaurant"
-            aria-label={t("Nach unten scrollen")}
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToHash("#restaurant");
-            }}
-          >
-            <ScrollMouse />
-          </a>
-          <button className="hero__play label" type="button" onClick={togglePlay} aria-pressed={paused}>
-            {paused ? t("Video abspielen") : t("Video pausieren")}
-          </button>
-        </div>
+        {/* the video keeps its own frame: full picture, no text on top */}
+        <figure className="hero__media">
+          <span className="hero__outline" aria-hidden="true" />
+          <div className="hero__frame">
+            <video
+              ref={video}
+              className="hero__video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              width={1080}
+              height={1920}
+              poster={site("media/video/hero-poster.webp")}
+              aria-hidden="true"
+            >
+              <source src={site("media/video/hero.webm")} type="video/webm" />
+              <source src={site("media/video/hero.mp4")} type="video/mp4" />
+            </video>
+          </div>
+          <figcaption className="hero__caption hero__reveal">
+            <span>
+              <span className="label label--gold">La Cucina</span>
+              <span className="hero__caption-text serif">
+                {t("Direkt aus")} <em>{t("unserer Küche.")}</em>
+              </span>
+            </span>
+            <button className="hero__play label" type="button" onClick={togglePlay} aria-pressed={paused}>
+              {paused ? t("Video abspielen") : t("Video pausieren")}
+            </button>
+          </figcaption>
+        </figure>
       </div>
+
+      <a
+        className="hero__scroll hero__reveal"
+        href="#restaurant"
+        aria-label={t("Nach unten scrollen")}
+        aria-hidden={!introDone}
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToHash("#restaurant");
+        }}
+      >
+        <ScrollMouse />
+      </a>
     </section>
   );
 }

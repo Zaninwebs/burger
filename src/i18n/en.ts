@@ -347,4 +347,21 @@ export const en: Record<string, string> = {
     "Online payment cannot be reached right now. Please choose cash on pickup.",
   "Die Anfrage konnte nicht gelesen werden.": "The request could not be read.",
   "Bestellung nicht gefunden.": "Order not found.",
+
+  // ----------------------------------------------------------------- directions
+  "So kommen Sie": "How to",
+  "zu uns.": "find us.",
+  "Mitten in Wiesdorf, in den Luminaden am Wiesdorfer Platz. Wählen Sie, wie Sie kommen — die Route startet direkt bei Ihnen.": "Right in Wiesdorf, in the Luminaden at Wiesdorfer Platz. Choose how you are travelling — the route starts right where you are.",
+  "Mit dem Auto": "By car",
+  "Route mit dem Auto planen": "Plan a route by car",
+  "Mit Bus & Bahn": "By bus & train",
+  "Verbindung mit Bus und Bahn suchen": "Find a bus and train connection",
+  "Zu Fuß": "On foot",
+  "Fußweg anzeigen": "Show the walking route",
+  "Mit dem Fahrrad": "By bike",
+  "Route mit dem Fahrrad planen": "Plan a route by bike",
+  "Sie": "You",
+  "in den Luminaden": "in the Luminaden",
+  "Adresse kopieren": "Copy address",
+  "Adresse kopiert ✓": "Address copied ✓",
 };

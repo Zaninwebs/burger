@@ -36,20 +36,15 @@ export default function Story() {
     q(".story__img").forEach((el, i) => {
       gsap.fromTo(
         el,
-        { clipPath: "inset(18% 12% 18% 12%)" },
+        { clipPath: "inset(18% 0% 18% 0%)" },
         {
           clipPath: "inset(0% 0% 0% 0%)",
           ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 90%", end: "top 35%", scrub: 0.6 },
         },
       );
-      gsap.fromTo(
-        el.querySelector("img:not(.pic__lqip)"),
-        { scale: 1.3 },
-        { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
-      );
       gsap.to(el, {
-        yPercent: i === 0 ? -8 : -26,
+        yPercent: i === 0 ? 0 : -10,
         ease: "none",
         scrollTrigger: { trigger: q(".story__media")[0], start: "top bottom", end: "bottom top", scrub: true },
       });

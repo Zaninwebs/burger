@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Atmosphere from "./components/Atmosphere";
 import { Cursor, StickyCta } from "./components/Chrome";
+import Directions from "./components/Directions";
 import Events from "./components/Events";
 import Footer from "./components/Footer";
 import Gallery from "./components/Gallery";
@@ -47,6 +48,7 @@ export default function App() {
         <Events />
         <Gallery />
         <Reservation />
+        <Directions />
       </main>
       <Footer />
       <StickyCta />

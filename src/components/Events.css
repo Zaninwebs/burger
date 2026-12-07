@@ -55,38 +55,14 @@
   font-weight: 600;
 }
 
+/* two columns, every photo whole, no overlaps */
 .events__collage {
-  position: relative;
-  min-height: clamp(520px, 132vw, 820px);
+  columns: 2;
+  column-gap: clamp(12px, 1.6vw, 20px);
 }
 .events__img {
-  position: absolute;
-}
-.events__img--a {
-  top: 0;
-  left: 0;
-  width: 58%;
-  aspect-ratio: 3 / 4;
-}
-.events__img--b {
-  top: 7%;
-  right: 0;
-  width: 37%;
-  aspect-ratio: 3 / 4;
-}
-.events__img--c {
-  top: 50%;
-  left: 7%;
-  width: 64%;
-  aspect-ratio: 4 / 3;
-  z-index: 2;
-  outline: 8px solid var(--ink);
-}
-.events__img--d {
-  top: 44%;
-  right: 0;
-  width: 34%;
-  aspect-ratio: 3 / 4;
+  break-inside: avoid;
+  margin-bottom: clamp(12px, 1.6vw, 20px);
 }
 
 @media (min-width: 900px) {
@@ -94,16 +70,5 @@
     grid-template-columns: 0.9fr 1.1fr;
     align-items: center;
   }
-  .events__collage {
-    min-height: min(60vw, 860px);
-  }
-  .events__img--c {
-    top: auto;
-    bottom: 4%;
-  }
-  .events__img--d {
-    top: auto;
-    bottom: 0;
-    aspect-ratio: 1;
-  }
+
 }
